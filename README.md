@@ -201,12 +201,17 @@ models/              poids (en local, hors Git)
 - Les conditions difficiles (nuit, flou, brouillard, bruit) sont seulement **simulées** sur les images
   de test : il n'y a pas de vraies photos de nuit annotées. La nuit forte et le bruit fort font surtout
   rater des panneaux (31 % et 47 % de réussite au niveau fort).
+  •	Le CNN choisit toujours parmi les 43 classes : un panneau étranger qui ressemble à une classe
+   o	connue peut recevoir un mauvais nom. Exemple observé : un panneau français « chaussée rétrécie des
+   deux côtés » (absent des 43 classes) affiché « Road narrows on the right » avec une confiance de 0,70.
+
+
 
 ## Équipe
 
 - **Malek Azzouzi** : modèles (détecteur, CNN, pipeline)
 - **Nourhene Benkhessib** : données et application
-- **Tasbih Soussi** : entraînement GPU à 1280 px, table des panneaux, jeu de test tunisien
+- **Tasbih Soussi** : entraînement du détecteur v2 à 1280 px (GPU), test d'installation à    neuf, table des panneaux, démo sur des routes tunisiennes
 
 ## Licences
 
