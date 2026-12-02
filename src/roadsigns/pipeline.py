@@ -43,6 +43,9 @@ SUPER_COLORS_BGR = {
     "mandatory": (219, 111, 47),    # blue
     "other": (124, 122, 11),        # teal
 }
+# Same colours for the French family names (roadsigns.datasets.french_names).
+SUPER_COLORS_BGR.update({"interdiction": SUPER_COLORS_BGR["prohibitory"], "danger": SUPER_COLORS_BGR["danger"],
+                         "obligation": SUPER_COLORS_BGR["mandatory"], "autre": SUPER_COLORS_BGR["other"]})
 
 
 @dataclass
@@ -226,14 +229,22 @@ class RoadSignPipeline:
         all_boxes = [d.box for d in result.detections]
         for d in result.detections:
             color = SUPER_COLORS_BGR.get(d.super_category, (200, 200, 200))
-            (tw, th), base = cv2.getTextSize(d.label, font, font_scale, 2)
+            text = ascii_label(d.label)
+            (tw, th), base = cv2.getTextSize(text, font, font_scale, 2)
             lw, lh = tw + 8, th + base + 8
             others = [b for b in all_boxes if b is not d.box]
             lx, ly = place_label(d.box, (lw, lh), (w, h), placed, others)
             placed.append((lx, ly, lx + lw, ly + lh))
             cv2.rectangle(out, (lx, ly), (lx + lw, ly + lh), (30, 30, 30), -1)
-            cv2.putText(out, d.label, (lx + 4, ly + th + 4), font, font_scale, color, 2, cv2.LINE_AA)
+            cv2.putText(out, text, (lx + 4, ly + th + 4), font, font_scale, color, 2, cv2.LINE_AA)
         return out
+
+
+def ascii_label(text: str) -> str:
+    """OpenCV's drawing font has no accents: "Cédez le passage" -> "Cedez le passage"."""
+    import unicodedata
+    folded = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return folded.replace("\u2019", "'")
 
 
 def merge_overlapping(boxes, confidences, merge_iou: float | None = 0.6,

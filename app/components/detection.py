@@ -37,7 +37,7 @@ def load_pipeline(device: str):
 
 
 def current_settings() -> dict:
-    return {key: get(key) for key in ("det_conf", "cnn_conf", "imgsz", "device")}
+    return {key: get(key) for key in ("det_conf", "cnn_conf", "imgsz", "device", "language")}
 
 
 @st.cache_resource(show_spinner=False)
@@ -56,7 +56,36 @@ def configured_pipeline(settings: dict):
     pipe.det_conf = float(settings["det_conf"])
     pipe.cnn_conf = float(settings["cnn_conf"])
     pipe.imgsz = int(settings["imgsz"])
-    return pipe
+    return FrenchNames(pipe) if settings.get("language", "fr") == "fr" else pipe
+
+
+class FrenchNames:
+    """The same pipeline, but every result uses the French sign and family names."""
+
+    def __init__(self, pipe) -> None:
+        self._pipe = pipe
+
+    def __getattr__(self, name):  # device, thresholds, annotate... come from the real pipeline
+        return getattr(self._pipe, name)
+
+    def predict(self, image_bgr):
+        from roadsigns.datasets.french_names import to_french
+
+        return to_french(self._pipe.predict(image_bgr))
+
+    def classify_closeup(self, image_bgr, top_k: int = 3):
+        from roadsigns.datasets.french_names import french_name
+
+        return [(c, french_name(c, n), p) for c, n, p in self._pipe.classify_closeup(image_bgr, top_k=top_k)]
+
+
+def meaning(class_id) -> str:
+    """What the driver must do (French table), or "" when not available."""
+    if get("language") != "fr":
+        return ""
+    from roadsigns.datasets.french_names import meaning as _meaning
+
+    return _meaning(class_id)
 
 
 def analyse(image_bgr: np.ndarray, settings: dict):
@@ -77,7 +106,8 @@ def decode_image(data: bytes) -> np.ndarray | None:
 def image_key(data: bytes, settings: dict) -> str:
     """Same image + same settings -> same key: the analysis is not run twice."""
     h = hashlib.sha1(data).hexdigest()[:16]
-    return f"{h}|{settings['det_conf']}|{settings['cnn_conf']}|{settings['imgsz']}|{settings['device']}"
+    return (f"{h}|{settings['det_conf']}|{settings['cnn_conf']}|{settings['imgsz']}|{settings['device']}|"
+            f"{settings.get('language', 'fr')}")
 
 
 def example_images() -> list[Path]:

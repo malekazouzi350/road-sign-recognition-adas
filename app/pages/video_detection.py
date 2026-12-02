@@ -80,7 +80,7 @@ n_frames = min(info.frame_count, int(max_seconds * info.fps)) if info.frame_coun
 st.caption(f"{n_frames} images lues, dont environ {-(-n_frames // every_n)} analysées par les modèles.")
 
 key = (f"{digest}|{every_n}|{max_seconds}|{track}|{settings['det_conf']}|{settings['cnn_conf']}|"
-       f"{settings['imgsz']}|{settings['device']}")
+       f"{settings['imgsz']}|{settings['device']}|{settings['language']}")
 cached = st.session_state.get("video_analysis")
 
 if st.button("Lancer l'analyse", type="primary", icon=":material/play_arrow:"):

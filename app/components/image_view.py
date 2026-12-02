@@ -75,6 +75,8 @@ def show_analysis(name: str, data: bytes, settings: dict, state_key: str = "imag
                     st.image(D.to_rgb(D.crop(image, d.box)), width="stretch")
                     if d.recognised:
                         st.markdown(f"**{i}. {d.class_name}**  \nCNN {d.cnn_conf:.2f}")
+                        if D.meaning(d.class_id):
+                            st.caption(D.meaning(d.class_id))
                     else:
                         st.markdown(f"**{i}. {d.super_category} (?)**  \nCNN {d.cnn_conf:.2f}, trop faible")
 
