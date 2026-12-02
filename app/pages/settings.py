@@ -41,6 +41,12 @@ st.session_state["device"] = st.radio("Calcul", devices, index=devices.index(cur
 if not cuda_available():
     st.caption("Aucun GPU NVIDIA utilisable sur cet ordinateur : les calculs se feront sur le CPU.")
 
+languages = {"fr": "Français", "en": "Anglais (noms d'origine de GTSRB)"}
+st.session_state["language"] = st.radio(
+    "Noms des panneaux", list(languages), index=list(languages).index(get("language")),
+    format_func=languages.get, horizontal=True,
+    help="Les noms français viennent de la table src/roadsigns/datasets/class_map_fr.yaml.")
+
 if st.button("Rétablir les valeurs par défaut"):
     for k, v in DEFAULTS.items():
         st.session_state[k] = v

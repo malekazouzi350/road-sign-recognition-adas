@@ -74,7 +74,7 @@ def test_page_shows_signs_table_and_history(example, monkeypatch):
     html = " ".join(str(h.proto.body) for h in at.get("html"))
     assert "Panneaux détectés" in html and "Non reconnus (?)" in html
     assert any("Stop" in m.value for m in at.markdown)
-    assert any("prohibitory (?)" in m.value for m in at.markdown)
+    assert any("interdiction (?)" in m.value for m in at.markdown)  # French names by default
     assert len(at.session_state["history"]) == 1
     assert at.session_state["history"][0]["reconnus"] == 1
 
