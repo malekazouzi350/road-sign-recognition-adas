@@ -91,12 +91,16 @@ Installez **PyTorch en premier**, selon votre machine :
 
 ```powershell
 # Carte NVIDIA (pilote >= 580)
-pip install "torch==2.15.*" "torchvision==0.29.*" --index-url https://download.pytorch.org/whl/cu132
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
 # Sans carte NVIDIA
-pip install "torch==2.15.*" "torchvision==0.29.*" --index-url https://download.pytorch.org/whl/cpu
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
 ```
 
-Puis le reste du projet, et une vérification :
+Copiez les commandes depuis cette page GitHub : recopiées depuis une messagerie ou un document,
+certains caractères peuvent être modifiés.
+
+Puis le reste du projet, et une vérification (toujours depuis le dossier
+`road-sign-recognition-adas`, avec `(.venv)` au début de la ligne du terminal) :
 
 ```powershell
 pip install -r requirements.txt
@@ -111,15 +115,28 @@ Ils ne sont **pas dans Git** (trop lourds, licences propres).
 
 - **Données** : suivre [`data/README.md`](data/README.md) pour télécharger GTSDB et GTSRB dans
   `data/raw/`.
-- **Poids** : récupérer sur le Google Drive de l'équipe et placer dans `models/weights/` :
+- **Poids** : ils sont sur le Google Drive de l'équipe (lien à demander à Malek Azzouzi). Le dossier
+  `models/weights/` n'existe pas après le `git clone` : créez-le, puis placez-y les deux fichiers.
+
+  ```powershell
+  mkdir models\weights
+  ```
+
   - `detector_v2_1280.pt` (détecteur utilisé par l'application) ;
   - `classifier_blur.pt` (CNN v2 utilisé par l'application).
 
 ## Lancer l'application
 
+Depuis le dossier du projet (`road-sign-recognition-adas`, celui créé par `git clone`), avec
+l'environnement activé :
+
 ```powershell
+cd road-sign-recognition-adas      # si vous n'y êtes pas déjà
+.venv\Scripts\activate
 streamlit run app/app.py
 ```
+
+Si le terminal affiche `File does not exist: app\app.py`, vous n'êtes pas dans le bon dossier.
 
 Le navigateur s'ouvre sur `http://localhost:8501`.
 
@@ -132,8 +149,14 @@ Le navigateur s'ouvre sur `http://localhost:8501`.
 | Évaluation | toutes les mesures et courbes de `results/` |
 | Paramètres | seuils du détecteur et du CNN, taille d'image, CPU ou GPU |
 
-Sans GPU, comptez environ 0,5 à 1 s par image (en 1280 px ; passez à 1024 px dans Paramètres pour aller plus vite). Les pages affichent un message clair si un fichier de
-poids manque.
+Sans GPU, comptez environ 0,5 à 1 s par image (en 1280 px ; passez à 1024 px dans Paramètres pour
+aller plus vite). La première analyse est plus lente : les modèles se chargent. Les pages affichent un
+message clair si un fichier de poids manque.
+
+Pour tester la page « Sur image », choisissez une **photo de route prise de loin**, où les panneaux
+sont petits dans la scène. Le détecteur a appris sur ce type d'images : un panneau qui remplit une
+grande partie de la photo n'est en général pas détecté. Pour un panneau en gros plan, utilisez le mode
+« panneau en gros plan » de la page Webcam.
 
 ## Reproduire les résultats
 
