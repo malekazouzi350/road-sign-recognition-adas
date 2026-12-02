@@ -41,8 +41,8 @@ classes:
   6:
     en: "End of speed limit (80km/h)"
     famille: autre
-    fr: "Fin de la limitation de vitesse (80 km/h)"
-    signification: "Fin de la limitation de vitesse (80 km/h)."
+    fr: "Fin de limitation à 80 km/h"
+    signification: "La limitation à 80 km/h prend fin : la vitesse normale de la route s'applique de nouveau."
   7:
     en: "Speed limit (100km/h)"
     famille: interdiction
@@ -56,28 +56,28 @@ classes:
   9:
     en: "No passing"
     famille: interdiction
-    fr: "Interdiction de dépassement"
-    signification: "Dépassement interdit."
+    fr: "Dépassement interdit"
+    signification: "Interdiction de dépasser les véhicules à moteur, sauf les deux-roues."
   10:
     en: "No passing for vehicles over 3.5 t"
     famille: interdiction
-    fr: "Interdiction de dépassement pour les véhicules de plus de 3,5 tonnes"
-    signification: "Dépassement interdit pour les véhicules de plus de 3,5 tonnes."
+    fr: "Dépassement interdit aux plus de 3,5 t"
+    signification: "Les véhicules de plus de 3,5 t ne doivent pas dépasser."
   11:
     en: "Right-of-way at the next intersection"
     famille: danger
-    fr: "Priorité de passage à l'intersection suivante"
-    signification: "Priorité de passage à l'intersection suivante."
+    fr: "Priorité à la prochaine intersection"
+    signification: "Vous êtes prioritaire à la prochaine intersection, mais restez prudent."
   12:
     en: "Priority road"
     famille: autre
     fr: "Route prioritaire"
-    signification: "Route prioritaire."
+    signification: "Vous êtes prioritaire aux intersections de cette route."
   13:
     en: "Yield"
     famille: autre
-    fr: "Céder le passage"
-    signification: "Céder le passage."
+    fr: "Cédez le passage"
+    signification: "Ralentissez et laissez passer les véhicules de la route que vous croisez."
   14:
     en: "Stop"
     famille: autre
@@ -87,13 +87,13 @@ classes:
   15:
     en: "No vehicles"
     famille: interdiction
-    fr: "Interdiction de circulation"
-    signification: "Circulation interdite aux véhicules."
+    fr: "Circulation interdite"
+    signification: "Aucun véhicule ne doit entrer sur cette voie, dans les deux sens."
   16:
     en: "Vehicles over 3.5 t prohibited"
     famille: interdiction
-    fr: "Interdiction de circulation pour les véhicules de plus de 3,5 tonnes"
-    signification: "Circulation interdite pour les véhicules de plus de 3,5 tonnes."
+    fr: "Interdit aux plus de 3,5 t"
+    signification: "Les véhicules de plus de 3,5 t ne doivent pas entrer sur cette voie."
   17:
     en: "No entry"
     famille: autre
@@ -102,125 +102,125 @@ classes:
   18:
     en: "General caution"
     famille: danger
-    fr: "Avertissement général"
-    signification: "Avertissement général."
+    fr: "Autres dangers"
+    signification: "Danger non précisé : ralentissez et soyez attentif."
   19:
     en: "Dangerous curve to the left"
     famille: danger
-    fr: "Courbe dangereuse à gauche"
-    signification: "Courbe dangereuse à gauche."
+    fr: "Virage dangereux à gauche"
+    signification: "Virage dangereux à gauche : ralentissez avant le virage."
   20:
     en: "Dangerous curve to the right"
     famille: danger
-    fr: "Courbe dangereuse à droite"
-    signification: "Courbe dangereuse à droite."
+    fr: "Virage dangereux à droite"
+    signification: "Virage dangereux à droite : ralentissez avant le virage."
   21:
     en: "Double curve"
     famille: danger
-    fr: "Courbe double"
-    signification: "Courbe double."
+    fr: "Succession de virages"
+    signification: "Plusieurs virages à suivre : ralentissez et restez dans votre voie."
   22:
     en: "Bumpy road"
     famille: danger
-    fr: "Route inégale"
-    signification: "Route inégale."
+    fr: "Cassis ou dos-d'âne"
+    signification: "Chaussée déformée : ralentissez pour garder le contrôle du véhicule."
   23:
     en: "Slippery road"
     famille: danger
-    fr: "Route glissante"
-    signification: "Route glissante."
+    fr: "Chaussée glissante"
+    signification: "Chaussée glissante : ralentissez et freinez doucement."
   24:
     en: "Road narrows on the right"
     famille: danger
-    fr: "Rétrécissement de la route à droite"
-    signification: "La route se rétrécit à droite."
+    fr: "Chaussée rétrécie par la droite"
+    signification: "La chaussée se rétrécit à droite : ralentissez et serrez à gauche si nécessaire."
   25:
     en: "Road work"
     famille: danger
-    fr: "Travaux sur la route"
-    signification: "Travaux sur la route."
+    fr: "Travaux"
+    signification: "Travaux sur la route : ralentissez et attention aux ouvriers et engins."
   26:
     en: "Traffic signals"
     famille: danger
-    fr: "Feux de circulation"
-    signification: "Feux de circulation."
+    fr: "Feux tricolores"
+    signification: "Feux tricolores à l'approche : soyez prêt à vous arrêter."
   27:
     en: "Pedestrians"
     famille: danger
-    fr: "Piétons"
-    signification: "Piétons."
+    fr: "Passage piétons"
+    signification: "Passage pour piétons : ralentissez et laissez traverser les piétons."
   28:
     en: "Children crossing"
     famille: danger
-    fr: "Enfants"
-    signification: "Enfants."
+    fr: "Passage d'enfants"
+    signification: "Enfants à proximité (école, jeux) : ralentissez et soyez très prudent."
   29:
     en: "Bicycles crossing"
     famille: danger
-    fr: "Cyclistes"
-    signification: "Cyclistes."
+    fr: "Débouché de cyclistes"
+    signification: "Des cyclistes peuvent traverser : ralentissez et soyez attentif."
   30:
     en: "Beware of ice/snow"
     famille: danger
-    fr: "Précaution: glace ou neige"
-    signification: "Précaution: glace ou neige."
+    fr: "Risque de verglas ou neige"
+    signification: "Chaussée pouvant être verglacée ou enneigée : ralentissez et évitez les freinages brusques."
   31:
     en: "Wild animals crossing"
     famille: danger
-    fr: "Animaux sauvages"
-    signification: "Animaux sauvages."
+    fr: "Passage d'animaux sauvages"
+    signification: "Des animaux sauvages peuvent traverser : ralentissez, surtout la nuit."
   32:
     en: "End of all speed and passing limits"
     famille: autre
-    fr: "Fin des limitations de vitesse et d'emplacement"
-    signification: "Fin des limitations de vitesse et d'emplacement."
+    fr: "Fin de toutes les interdictions"
+    signification: "Fin des limitations de vitesse et des interdictions de dépasser signalées avant."
   33:
     en: "Turn right ahead"
     famille: obligation
-    fr: "Tourner à droite"
-    signification: "Tourner à droite."
+    fr: "Obligation de tourner à droite"
+    signification: "Vous devez tourner à droite au prochain carrefour."
   34:
     en: "Turn left ahead"
     famille: obligation
-    fr: "Tourner à gauche"
-    signification: "Tourner à gauche."
+    fr: "Obligation de tourner à gauche"
+    signification: "Vous devez tourner à gauche au prochain carrefour."
   35:
     en: "Ahead only"
     famille: obligation
-    fr: "Avancer seulement"
-    signification: "Avancer seulement."
+    fr: "Direction obligatoire : tout droit"
+    signification: "Vous devez continuer tout droit."
   36:
     en: "Go straight or right"
     famille: obligation
-    fr: "Aller tout droit ou à droite"
-    signification: "Aller tout droit ou à droite."
+    fr: "Tout droit ou à droite"
+    signification: "Vous devez continuer tout droit ou tourner à droite."
   37:
     en: "Go straight or left"
     famille: obligation
-    fr: "Aller tout droit ou à gauche"
-    signification: "Aller tout droit ou à gauche."
+    fr: "Tout droit ou à gauche"
+    signification: "Vous devez continuer tout droit ou tourner à gauche."
   38:
     en: "Keep right"
     famille: obligation
-    fr: "Rester à droite"
-    signification: "Rester à droite."
+    fr: "Contournement par la droite"
+    signification: "Vous devez passer à droite de l'obstacle ou du terre-plein."
   39:
     en: "Keep left"
     famille: obligation
-    fr: "Rester à gauche"
-    signification: "Rester à gauche."
+    fr: "Contournement par la gauche"
+    signification: "Vous devez passer à gauche de l'obstacle ou du terre-plein."
   40:
     en: "Roundabout mandatory"
     famille: obligation
-    fr: "Passage obligatoire"
-    signification: "Passage obligatoire."
+    fr: "Carrefour à sens giratoire"
+    signification: "Vous devez suivre le sens giratoire autour du rond-point."
   41:
     en: "End of no passing"
     famille: autre
-    fr: "Fin de l'interdiction de dépasser"
-    signification: "Fin de l'interdiction de dépasser."
+    fr: "Fin d'interdiction de dépasser"
+    signification: "L'interdiction de dépasser prend fin."
   42:
     en: "End of no passing by vehicles over 3.5 t"
     famille: autre
-    fr: "Fin de l'interdiction de dépasser pour les véhicules de plus de 3.5 t"
-    signification: "Fin de l'interdiction de dépasser pour les véhicules de plus de 3.5 t"
+    fr: "Fin d'interdiction de dépasser (plus de 3,5 t)"
+    signification: "Les véhicules de plus de 3,5 t peuvent de nouveau dépasser."
