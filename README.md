@@ -115,7 +115,9 @@ Ils ne sont **pas dans Git** (trop lourds, licences propres).
 
 - **Données** : suivre [`data/README.md`](data/README.md) pour télécharger GTSDB et GTSRB dans
   `data/raw/`.
-- **Poids** : ils sont sur le Google Drive de l'équipe (lien à demander à Malek Azzouzi). Le dossier
+- **Poids** : à télécharger depuis le Google Drive de l'équipe :
+  [dossier road-sign-weights](https://drive.google.com/drive/folders/1w3wHIQchFjI9HB1JudGXIafF6wozPk7j?usp=drive_link).
+  Le dossier
   `models/weights/` n'existe pas après le `git clone` : créez-le, puis placez-y les deux fichiers.
 
   ```powershell
